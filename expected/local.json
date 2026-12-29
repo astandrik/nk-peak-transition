@@ -12,5 +12,9 @@
     "comparisons": 489,
     "missing_r_factor": 489
   },
+  "nonsignal": {
+    "conditioned": "149/1260",
+    "original": "1/9"
+  },
   "sizes": 130491
 }

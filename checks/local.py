@@ -111,6 +111,25 @@ def continuous():
     return dict(continuous_points=count, conditional_N2=str(mu))
 
 
+def nonsignal():
+    # N=r=2, iid U[0,1]. A centre paired with an unused cell has
+    # zero product mean before and after conditioning. Its second
+    # moment changes because the centre has a different distribution.
+    # Conditional on the central sum s, both tests pass with probability
+    # h(s)^2. After reflection the combined weight on [0,1] is
+    # (s^2/2)^2+(1-s^2/2)^2. Integrating the squared central rank over
+    # the slice gives s - 2s^2 + (4/3)s^3. The unused cell has second
+    # moment 1/3, which cancels the peak probability 1/3.
+    weight = {0: Q(1), 2: Q(-1), 4: Q(1, 2)}
+    rank_square = {1: Q(1), 2: Q(-2), 3: Q(4, 3)}
+    conditioned = sum(
+        v * w / (j + k + 1) for j, v in weight.items() for k, w in rank_square.items()
+    )
+    original = Q(1, 9)
+    assert conditioned == Q(149, 1260) and conditioned - original == Q(1, 140)
+    return dict(original=str(original), conditioned=str(conditioned))
+
+
 def constants():
     ct = 0
     for r in range(2, 181):
@@ -131,6 +150,7 @@ if __name__ == "__main__":
     print(
         json.dumps(
             dict(
+                nonsignal=nonsignal(),
                 cycles=cycles(),
                 grid=conditional_grid(),
                 continuous=continuous(),

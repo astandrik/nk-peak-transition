@@ -1,5 +1,5 @@
 """Direct check of the matched-pair statistic for uniform entries, N=4, r=2.
-Use simplex integration and a separate two-step integral. No random sampling.
+Use simplex integration and two choices of centres in a two-step integral. No random sampling.
 """
 
 import json
@@ -83,7 +83,7 @@ def eval_at(pol, i, boundary):
     return result
 
 
-def two_step(marked):
+def two_step(left_rank, right_rank):
     # Original (unreflected) variables. x<=z are the two outside centres.
     # Integrate y analytically over intervals cut at 1-z and 1-x.
     one = constant(1)
@@ -92,7 +92,7 @@ def two_step(marked):
     result = {}
     for i, (a, b) in enumerate([(-1, -1), (-1, 1), (1, 1)]):
 
-        def image(s, u):
+        def image(s, u, marked):
             t = add((1, u), (1, y))
             if s == 1:
                 t = add((2, one), (-1, t))
@@ -103,7 +103,7 @@ def two_step(marked):
                 add((Q(1, 2), square)) if s == -1 else add((1, one), (-Q(1, 2), square))
             )
 
-        w = times(image(a, x), image(b, z))
+        w = times(image(a, x, left_rank), image(b, z, right_rank))
         result = add(
             (1, result), (1, eval_at(w, 1, cuts[i + 1])), (-1, eval_at(w, 1, cuts[i]))
         )
@@ -111,11 +111,18 @@ def two_step(marked):
 
 
 def control():
-    base, rank = two_step(False), two_step(True)
+    base, rank = two_step(False, False), two_step(True, True)
     p = simplex(set())
     marked = simplex({0, 1})
     assert p == 2 * order_integral(times(base, base), [0, 2])
     assert marked == 2 * order_integral(times(base, rank), [0, 2])
+    # Integrate out the complementary two centres. The mixed kernel
+    # need not be symmetric, so use both triangular integrals.
+    dh, hd = two_step(True, False), two_step(False, True)
+    first = order_integral(times(dh, dh), [0, 2])
+    second = order_integral(times(hd, hd), [0, 2])
+    assert first != second and first + second == marked
+    assert 2 * marked == Q(1070497, 129729600)
     # The two marked pairs (0,1) and (2,3) have equal contributions.
     assert marked == simplex({2, 3})
     assert p > 0 and marked > 0
