@@ -4,7 +4,7 @@
 
 Companion software for [Anton Standrik](https://orcid.org/0009-0004-3091-4951), *A logarithmic transition for peak counts in adjacent NK landscapes*.
 
-[Software DOI](https://doi.org/10.5281/zenodo.25748667) · [Reproduction](REPRODUCE.md) · [Contributions and rights](NOTICE.md) · [MIT license](LICENSE)
+[Preprint](https://www.alphaxiv.org/abs/2612.nk-peak-transition) · [Article DOI](https://doi.org/10.83249/14g9-5p56) · [Software DOI](https://doi.org/10.5281/zenodo.25748667) · [Reproduction](REPRODUCE.md) · [Contributions and rights](NOTICE.md) · [MIT license](LICENSE)
 
 ## Run the checks
 

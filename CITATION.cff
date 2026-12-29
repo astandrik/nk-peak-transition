@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this version for the software and the associated preprint for the mathematical results."
+message: "Please cite this version for the software and the preprint (DOI 10.83249/14g9-5p56) for the mathematical results."
 type: software
 title: "Exact finite checks for a logarithmic transition in adjacent NK landscapes"
 authors:
