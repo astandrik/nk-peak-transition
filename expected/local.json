@@ -1,0 +1,16 @@
+{
+  "continuous": {
+    "conditional_N2": "1/21",
+    "continuous_points": 562
+  },
+  "cycles": {
+    "negative_totals": 5453,
+    "unrotated_failures": 8913,
+    "words": 19530
+  },
+  "grid": {
+    "comparisons": 489,
+    "missing_r_factor": 489
+  },
+  "sizes": 130491
+}

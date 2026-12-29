@@ -1,0 +1,10 @@
+{
+ "chi_ratio": [
+  "1",
+  "27/2"
+ ],
+ "chords": 15309,
+ "sizes": 100470,
+ "sum_costs": 104,
+ "wrong_minimum": 3888
+}

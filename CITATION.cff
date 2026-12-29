@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this version for the software and the associated preprint for the mathematical results."
+type: software
+title: "Exact finite checks for a logarithmic transition in adjacent NK landscapes"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/astandrik/nk-peak-transition"
+license: MIT
+doi: "10.5281/zenodo.25748667"
+keywords:
+  - random fitness landscapes
+  - adjacent NK model
+  - local maxima
+  - cumulants
+  - exact arithmetic
